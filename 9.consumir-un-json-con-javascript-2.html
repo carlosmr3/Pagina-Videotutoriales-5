@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Cliente</h1>
+    <form action="">
+        <p><label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre">
+        </p>
+
+        <p><label for="apellidos">Apellidos:</label>
+            <input type="text" id="apellidos" name="apellidos">
+        </p>
+        <p><label for="edad">Edad:</label>
+            <input type="text" id="edad" name="edad">
+        </p>
+        <p><label for="suscrito">Suscrito:</label>
+            <input type="checkbox" id="suscrito" name="suscrito">
+        </p>
+        <p><label for="calle">Calle:</label>
+            <input type="text" id="calle" name="calle">
+        </p>
+        <p><label for="aficiones">Aficiones:</label>
+            <input type="text" id="aficiones" name="aficiones">
+        </p>
+    </form>
+    <p><a href="index.html">Volver</a></p>
+
+
+    <script>
+        fetch("miCliente.json")
+            .then(response => response.json())
+            .then(cliente => {
+                document.getElementById("nombre").value = cliente.nombre;
+                document.getElementById("apellidos").value = cliente.apellidos;
+                document.getElementById("edad").value = cliente.edad;
+                if (cliente.suscrito) {
+                    document.getElementById("suscrito").setAttribute("checked", "checked");
+
+                }
+                document.getElementById("calle").value = cliente.direccion.calle;
+                for (i=0; i<cliente.aficiones.length; i++) {
+                    if (i == cliente.aficiones.length - 1) {
+                        document.getElementById("aficiones").value += cliente.aficiones[i];
+                    } else {
+                    document.getElementById("aficiones").value += cliente.aficiones[i] + ", ";
+                }
+            }
+        }
+            )
+    </script>
+</body>
+
+</html>
